@@ -1,0 +1,17 @@
+{
+  "name": "Spin Wheel - 運命のルーレット",
+  "short_name": "Spin Wheel",
+  "description": "カスタマイズ可能な運命のルーレット。選択肢を登録してホイールを回し、結果で決断を下すお手伝い。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#e94560",
+  "scope": "/",
+  "orientation": "portrait",
+  "categories": ["entertainment", "games"],
+  "icons": [
+    {"src":"icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"},
+    {"src":"icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}
+  ],
+  "prefer_related_applications": false
+}

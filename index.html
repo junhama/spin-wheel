@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f0f1a">
+  <meta name="description" content="カスタマイズ可能な運命のルーレット。選択肢を登録してホイールを回し、結果で決断を下すお手伝い。毎日の小さな決断に。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Spin Wheel - 運命のルーレット</title>
+</head>
+<body>
+  <a href="#main" class="skip-link">メインコンテンツへスキップ</a>
+
+  <header role="banner">
+    <h1 class="logo" aria-label="Spin Wheel 運命のルーレット">🎡 Spin Wheel</h1>
+    <div class="header-actions">
+      <a href="https://ko-fi.com/junhama" target="_blank" rel="noopener noreferrer" class="icon-btn donate-btn" aria-label="投げ銭でサポート">
+        <span class="donate-icon">☕</span>
+        <span class="donate-label">支援</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Home Screen -->
+    <section id="screenHome" class="screen active" aria-label="ホーム">
+      <div class="hero">
+        <h2 class="hero-title">迷ったら、回せ</h2>
+        <p class="hero-desc">選択肢を登録してホイールを回せば、運命が決まる</p>
+      </div>
+      <div class="home-actions">
+        <button id="btnStart" class="primary-btn big-btn" aria-label="ルーレットを始める">
+          <span aria-hidden="true">🎡</span> ルーレットを始める
+        </button>
+        <button id="btnHowTo" class="text-btn">使い方を見る</button>
+      </div>
+      <div id="templateSection" aria-label="クイックテンプレート">
+        <h3>クイックスタート</h3>
+        <div class="template-grid" role="group" aria-label="プリセット選択">
+          <button class="template-btn" data-preset="yesno" aria-label="Yes/No テンプレート">👍 Yes/No</button>
+          <button class="template-btn" data-preset="lunch" aria-label="ランチ テンプレート">🍽 ランチ</button>
+          <button class="template-btn" data-preset="movie" aria-label="映画 テンプレート">🎬 映画</button>
+          <button class="template-btn" data-preset="random" aria-label="ランダム選択">🎲 ランダム</button>
+        </div>
+      </div>
+      <!-- Ad placeholder - home -->
+      <div class="ad-placeholder" aria-label="広告枠">
+        <span class="ad-label">スポンサー</span>
+        <div class="ad-inner">
+          <span class="ad-text">📢 広告募集中</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Game -->
+    <section id="screenMain" class="screen" aria-label="ルーレットメイン">
+      <div class="section-header" style="margin-bottom:0.75rem">
+        <button id="btnBackMain" class="icon-btn" aria-label="ホームに戻る">←</button>
+        <h3 id="mainTitle" aria-live="polite">🔄 ルーレット</h3>
+        <div></div>
+      </div>
+
+      <div class="wheel-container">
+        <div class="wheel-area">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <canvas id="wheelCanvas" width="320" height="320" style="width:var(--wheel-size);height:var(--wheel-size)" role="img" aria-label="ルーレットホイール"></canvas>
+          <div class="wheel-overlay"></div>
+          <button id="spinBtn" class="spin-btn" aria-label="ルーレットを回す">🎯 回す！</button>
+        </div>
+      </div>
+
+      <div class="choices-area">
+        <div class="section-header">
+          <h3 id="choicesHeading">📋 選択肢 <span id="choiceCount" aria-live="polite">0/20</span></h3>
+          <button id="addChoiceBtn" class="add-btn" aria-label="選択肢を追加">＋</button>
+        </div>
+        <div id="choicesList" class="choices-list" role="list" aria-labelledby="choicesHeading"></div>
+      </div>
+
+      <div class="history-area">
+        <div class="section-header">
+          <h3 id="historyHeading">📜 結果履歴</h3>
+          <button id="clearHistory" class="text-btn" style="font-size:0.8rem;padding:0.3rem 0.6rem;" aria-label="履歴をクリア">クリア</button>
+        </div>
+        <div id="historyList" role="log" aria-labelledby="historyHeading" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- How To Screen -->
+    <section id="screenHowTo" class="screen" aria-label="使い方">
+      <div class="modal-header">
+        <button id="btnHowToBack" class="icon-btn" aria-label="戻る">←</button>
+        <h2>使い方</h2>
+      </div>
+      <div class="how-to-content">
+        <ol class="how-to-list">
+          <li>選択肢を追加（最大20個）</li>
+          <li>絵文字と色をカスタマイズ</li>
+          <li>「回す！」ボタンでルーレットスタート</li>
+          <li>止まった場所があなたの運命！</li>
+          <li>テンプレートを使えばすぐに始められる</li>
+          <li>履歴は自動保存、いつでも確認可能</li>
+        </ol>
+        <div class="how-to-tips">
+          <h3>💡 ヒント</h3>
+          <p>長押しで選択肢の並び替えができます。選択肢をタップすると編集パネルが開きます。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Panel (Bottom Sheet) -->
+  <div id="editPanel" class="edit-panel" role="dialog" aria-labelledby="panelTitle" aria-modal="true">
+    <div class="panel-header">
+      <h3 id="panelTitle">選択肢を追加</h3>
+      <button class="icon-btn" onclick="closePanel()" aria-label="閉じる">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="input-group">
+        <label for="editLabelInput" class="input-label">ラベル</label>
+        <input id="editLabelInput" type="text" placeholder="選択肢の名前（例: ラーメン）" maxlength="20" autocomplete="off">
+      </div>
+      <div class="picker-group">
+        <label class="input-label">絵文字を選択</label>
+        <div class="emoji-grid" id="emojiGrid" role="radiogroup" aria-label="絵文字選択"></div>
+      </div>
+      <div class="picker-group">
+        <label class="input-label">色を選択</label>
+        <div class="color-grid" id="colorGrid" role="radiogroup" aria-label="色選択"></div>
+      </div>
+    </div>
+    <div class="panel-actions">
+      <button id="editCancel" class="btn-cancel">キャンセル</button>
+      <button id="editSave" class="btn-save">保存</button>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="result-modal" role="dialog" aria-labelledby="resultLabel" aria-modal="true">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎉</div>
+      <div id="resultLabel" class="result-label">結果</div>
+      <div id="resultDesc" class="result-desc">運命の選択！</div>
+      <button id="resultOk" class="primary-btn" autofocus>OK</button>
+    </div>
+  </div>
+
+  <footer role="contentinfo">
+    <p>🎡 Spin Wheel | 運命のルーレット</p>
+    <!-- Ad placeholder - footer -->
+    <div class="ad-placeholder ad-placeholder-footer" aria-label="広告枠">
+      <span class="ad-label">スポンサー</span>
+      <div class="ad-inner">
+        <span class="ad-text">📢 広告募集中</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
